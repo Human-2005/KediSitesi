@@ -71,9 +71,53 @@ header {
     text-align: center;
 }
 .KediKutusu{
+    border: 5px solid white;
+    background-color: #a34900;
     padding-top: 70px;
-    width: 100%;
-    height: 100%;
+    padding-bottom: 70px;
+    width: 70%;
+    min-height: 70vh;
     display: flex;
-   
+    align-items: flex-start;
+    justify-content: center;
+    margin-bottom: 50px;
+}
+
+#kediResmi {
+    width: 100%;
+    max-width: 500px;
+    max-height: 500px;
+    height: auto;
+    object-fit: contain;
+}
+#Bilgiler{
+    width: 100%;
+    max-width: 500px;
+    height: auto;
+    color: white;
+    font-size: 20px;
+    text-align: left;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  
+}
+
+.BilgiBlok {
+    display: block;
+    width: 100%;
+    padding: 10px 14px;
+    border: 5px solid rgba(255, 255, 255, 0.6);
+    border-radius: 10px;
+}
+
+.BilgiBlok strong {
+    display: block;
+    margin-bottom: 4px;
+}
+
+.BilgiBlok h2,
+.BilgiBlok p {
+    display: inline;
+    margin: 0;
 }
