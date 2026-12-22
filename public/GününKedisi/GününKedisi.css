@@ -50,48 +50,64 @@
 .Yan_menü.open {
     left: 0;
 }
-*{
+* {
     margin: 0;
     padding: 0;
+    box-sizing: border-box;
 }
+
+html,
+body {
+    min-height: 100%;
+    background-color: #C5610F;
+}
+
 .sayfa{
     width: 100%;
-    height: 100vh;
+    min-height: 100vh;
     background-color: #C5610F;
     display: flex;
+    flex-direction: column;
     justify-content: center;
     flex-wrap: wrap;
+    align-items: center;
+    gap: 24px;
+    padding: 0 20px 50px;
 }
 
 header {
     width: 100%;
-    height: 100px;
+    min-height: 100px;
     font-size: 40px;
     color: white;
     text-align: center;
 }
+
 .KediKutusu{
     border: 5px solid white;
     background-color: #a34900;
-    padding-top: 70px;
-    padding-bottom: 70px;
-    width: 70%;
+    padding: 70px;
+    width: min(70%, 1100px);
     min-height: 70vh;
     display: flex;
+    gap: 24px;
     align-items: flex-start;
     justify-content: center;
-    margin-bottom: 50px;
+    margin: 0 auto 50px;
 }
 
 #kediResmi {
     width: 100%;
+    flex: 1 1 500px;
     max-width: 500px;
     max-height: 500px;
     height: auto;
     object-fit: contain;
 }
+
 #Bilgiler{
     width: 100%;
+    flex: 1 1 500px;
     max-width: 500px;
     height: auto;
     color: white;
@@ -100,15 +116,16 @@ header {
     display: flex;
     flex-direction: column;
     gap: 16px;
-  
 }
 
 .BilgiBlok {
     display: block;
     width: 100%;
+    min-width: 0;
     padding: 10px 14px;
     border: 5px solid rgba(255, 255, 255, 0.6);
     border-radius: 10px;
+    overflow-wrap: anywhere;
 }
 
 .BilgiBlok strong {
@@ -120,4 +137,40 @@ header {
 .BilgiBlok p {
     display: inline;
     margin: 0;
+}
+
+@media (max-width: 900px) {
+    .sayfa {
+        justify-content: flex-start;
+        padding: 0 16px 32px;
+    }
+
+    header {
+        min-height: auto;
+        padding: 24px 0;
+        font-size: 28px;
+    }
+
+    .KediKutusu {
+        width: 100%;
+        min-height: auto;
+        padding: 24px 16px;
+        margin-bottom: 16px;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    #kediResmi,
+    #Bilgiler {
+        flex: 0 1 auto;
+        max-width: 100%;
+    }
+
+    #kediResmi {
+        max-height: 420px;
+    }
+
+    .BilgiBlok {
+        padding: 10px 12px;
+    }
 }

@@ -8,7 +8,7 @@ const publicDirectory = path.join(__dirname, '..', 'public');
 app.use(express.static(publicDirectory));
 
 app.get('/', (req, res) => {
-    res.sendFile(path.join(publicDirectory, 'index.html'));
+    res.sendFile(path.join(publicDirectory, 'Hakkımızda', 'Hakkımızda.html'));
 });
 
 app.get('/hakkimizda', (req, res) => {
@@ -21,6 +21,10 @@ app.get('/gunun-kedisi', (req, res) => {
 
 app.get(['/kayip-kediler', '/kayıp-kediler', '/KayıpKediler.html'], (req, res) => {
     res.sendFile(path.join(publicDirectory, 'KayıpKediler', 'KayıpKediler.html'));
+});
+
+app.get(['/kedi-oneri', '/kedi-öner', '/KediÖner.html'], (req, res) => {
+    res.sendFile(path.join(publicDirectory, 'Kedi öner', 'KediÖner.html'));
 });
 
 app.get('/daily-cat', (req, res) => {
@@ -61,6 +65,38 @@ app.get('/api/kayip-kediler', (req, res) => {
         ORDER BY id
     `).all();
 
+    res.json(cats);
+});
+
+app.get('/api/kedi-oneri', (req, res) => {
+    const allowedFilters = {
+        tuy: ['uzun', 'kisa', 'yok'],
+        enerji: ['enerjik', 'uysal'],
+        ilgi: ['bagimsiz', 'ilgi_seven']
+    };
+    const conditions = [];
+    const parameters = [];
+
+    for (const [column, allowedValues] of Object.entries(allowedFilters)) {
+        const value = req.query[column];
+        if (value && allowedValues.includes(value)) {
+            conditions.push(`${column} = ?`);
+            parameters.push(value);
+        }
+    }
+
+    let sql = `
+        SELECT cins, aciklama, tuy, enerji, ilgi, img
+        FROM Kediler
+    `;
+
+    if (conditions.length > 0) {
+        sql += ` WHERE ${conditions.join(' AND ')}`;
+    }
+
+    sql += ' ORDER BY cins';
+
+    const cats = db.prepare(sql).all(...parameters);
     res.json(cats);
 });
 

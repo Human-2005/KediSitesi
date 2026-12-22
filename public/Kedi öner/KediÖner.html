@@ -1,10 +1,11 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="tr">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-    <link rel="stylesheet" href="Sidebar.css">
+    <title>Sana Uygun Kediyi Bul!</title>
+    <link rel="stylesheet" href="/Sidebar.css">
+    <link rel="stylesheet" href="/Kedi öner/KediÖner.css">
 </head>
 <body>
     <button id="Menü">&gt;</button>
@@ -14,8 +15,40 @@
         <a href="/hakkimizda">Hakkımızda</a>
         <a href="/gunun-kedisi">Günün Kedisi</a>
         <a href="/kayip-kediler">Kayıp Kediler</a>
-        <a href="/KediÖner.html">Kedi Bul</a>
+        <a href="/kedi-oneri">Kedi Bul</a>
     </div>
-    <script src="Sidebar.js"></script>
+
+    <main class="sayfa">
+        <h1>Sana Uygun Kediyi Bul!</h1>
+
+        <form id="filtreFormu" class="filtre-paneli">
+            <fieldset>
+                <legend>Tüy Uzunluğu</legend>
+                <label><input type="radio" name="tuy" value="uzun"> Uzun</label>
+                <label><input type="radio" name="tuy" value="kisa"> Kısa</label>
+                <label><input type="radio" name="tuy" value="yok"> Tüysüz</label>
+            </fieldset>
+
+            <fieldset>
+                <legend>Enerji Seviyesi</legend>
+                <label><input type="radio" name="enerji" value="enerjik"> Enerjik</label>
+                <label><input type="radio" name="enerji" value="uysal"> Uysal</label>
+            </fieldset>
+
+            <fieldset>
+                <legend>İlgi İhtiyacı</legend>
+                <label><input type="radio" name="ilgi" value="bagimsiz"> Bağımsız</label>
+                <label><input type="radio" name="ilgi" value="ilgi_seven"> İlgi Seven</label>
+            </fieldset>
+
+            <button type="submit" id="kediGöster">Kedileri Göster</button>
+        </form>
+
+        <p id="sonucMesaji" class="sonuc-mesaji" aria-live="polite"></p>
+        <section id="KediSonuclari" class="kedi-sonuclari"></section>
+    </main>
+
+    <script src="/Sidebar.js"></script>
+    <script src="/Kedi öner/KediÖner.js"></script>
 </body>
 </html>
