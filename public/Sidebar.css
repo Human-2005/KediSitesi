@@ -1,8 +1,8 @@
 #Menü {
     position: fixed;
-    left: 0;
-    top: 50%;
-    transform: translateY(-50%);
+    left: 250px;
+    top: 70px;
+    transform: none;
     z-index: 10000;
     background: transparent;
     border: none;
@@ -17,18 +17,19 @@
 }
 
 #Menü:hover {
-    transform: translateY(-50%) scale(1.35);
+    transform: scale(1.35);
 }
 
 #Menü:not(:hover) {
-    transform: translateY(-50%) scale(1);
+    transform: scale(1);
 }
 
 .Yan_menü {
-    height: 100%;
+    margin-top: 20px;
+    height: calc(100% - 70px);
     width: 250px;
     position: fixed;
-    top: 0;
+    top: 70px;
     left: -250px;
     background-color: #333;
     padding-top: 0;

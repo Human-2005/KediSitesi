@@ -4,15 +4,17 @@ const db = require('./Database');
 
 const app = express();
 const publicDirectory = path.join(__dirname, '..', 'public');
+const componentsDirectory = path.join(__dirname, '..', 'Components');
 
 app.use(express.static(publicDirectory));
+app.use('/Components', express.static(componentsDirectory));
 
 app.get('/', (req, res) => {
-    res.sendFile(path.join(publicDirectory, 'Hakkımızda', 'Hakkımızda.html'));
+    res.sendFile(path.join(publicDirectory, 'AnaSayfa', 'AnaSayfa.html'));
 });
 
-app.get('/hakkimizda', (req, res) => {
-    res.sendFile(path.join(publicDirectory, 'Hakkımızda', 'Hakkımızda.html'));
+app.get(['/hakkimizda', '/anasayfa', '/ana-sayfa'], (req, res) => {
+    res.sendFile(path.join(publicDirectory, 'AnaSayfa', 'AnaSayfa.html'));
 });
 
 app.get('/gunun-kedisi', (req, res) => {
