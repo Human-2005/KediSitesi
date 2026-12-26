@@ -135,12 +135,15 @@
     margin-bottom: 12px;
 }
 #Box1 {
-   
+    font-family: sans-serif;
+    color:white;
    background-color:rgb(255, 137, 41);
    border-radius: 20px;
    padding: 20px;
 }
 #Box2 {
+     font-family: sans-serif;
+     color:white;
    display: flex;
    padding: 20px;
    background-color: rgb(255, 137, 41);
@@ -149,6 +152,8 @@
 }
 
 #Box3 {
+    font-family: sans-serif;
+    color:white;
     padding: 20px;
     background-color:rgb(255, 137, 41);
     border-radius: 20px;

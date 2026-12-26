@@ -12,28 +12,37 @@ async function loadComponent(elementId, filePath) {    //Navigation ve Footerı 
 
 function initializeSidebar() {
     const sidebar = document.getElementById("Yan_menü");
-    const openButton = document.getElementById("Menü");
-    const closeButton = document.getElementById("Buton_kapat");
+    const openButton = document.getElementById("button");
 
-    if (!sidebar || !openButton || !closeButton) {
+    if (!sidebar || !openButton) {
         return;
     }
 
-    sidebar.classList.add("open");
-    openButton.style.left = "250px";
-    openButton.classList.add("hidden");
+    const firstTime = !sessionStorage.getItem("sidebarOpened");
+
+    if (firstTime) {
+        sidebar.classList.add("open");
+        sessionStorage.setItem("sidebarOpened", "true");
+        openButton.setAttribute("aria-expanded", "true");
+        openButton.setAttribute("aria-label", "Menüyü kapat");
+    } else {
+        openButton.setAttribute("aria-expanded", "false");
+        openButton.setAttribute("aria-label", "Menüyü aç");
+    }
 
     openButton.onclick = function () {
-        sidebar.classList.add("open");
-        openButton.style.left = "250px";
-        openButton.classList.add("hidden");
+        const isOpen = sidebar.classList.toggle("open");
+        openButton.setAttribute("aria-expanded", String(isOpen));
+        openButton.setAttribute("aria-label", isOpen ? "Menüyü kapat" : "Menüyü aç");
     };
 
-    closeButton.onclick = function () {
-        sidebar.classList.remove("open");
-        openButton.style.left = "0";
-        openButton.classList.remove("hidden");
-    };
+    sidebar.querySelectorAll("a").forEach((link) => {
+        link.addEventListener("click", () => {
+            sidebar.classList.remove("open");
+            openButton.setAttribute("aria-expanded", "false");
+            openButton.setAttribute("aria-label", "Menüyü aç");
+        });
+    });
 }
 
 document.addEventListener("DOMContentLoaded", async () => {

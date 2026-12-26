@@ -1,6 +1,7 @@
 #navbar-box {
     
     width: 100%;
+    height: 90px;
     position: sticky;
     top: 0;
     z-index: 1000;
@@ -24,7 +25,7 @@
     width: 100%;
     height: 100%;
     align-items: center;
-    color: inherit;
+    color: rgb(0, 0, 0);
     text-decoration: none;
     font-family: Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
     font-size: 40px;
@@ -37,10 +38,8 @@
     color: #ffffff;
 }
 
-#navbar-box .navbar a:hover i {
-    color: #ffffff;
-    
-}
+
+
 
 #navbar-box .navbar .brand {
     display: flex;
@@ -49,6 +48,7 @@
     height: 70px;
     font-size: 56px;
     color: #ffffff;
+    padding-left: 40px;
 }
 
 #navbar-box .navbar .brand:hover {
@@ -66,6 +66,7 @@
 #navbar-box .navbar #Logo {
     display: flex;
     align-items: center;
+    gap: 8px;
     height: 70px;
     background-color:#FF8929;
 }
@@ -81,42 +82,62 @@
     min-height: 70px;
     background-color: #FF8929;
     align-items: center;
+    justify-content: space-around;
+    
+}
+#footer-box .footer a{
+    color: white;
+    text-decoration: none;
+    font-family:Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
+    font-size: 30px;
+    
     
 }
 
-#Menü {
-    position: fixed;
-    left: 250px;
-    top: 90px;
+#footer-box .footer i {
+    color: #ffffff;
+    padding-right: 20px;
+}
+#button {
+    position: relative;
+    left: auto;
+    top: auto;
     z-index: 1000;
     background: transparent;
     border: none;
-    color: white;
+    color: black;
     font-size: 48px;
     cursor: pointer;
     transition: transform 0.25s ease;
+    width: 50px;
+    padding-left: 10px;
+   
 }
 
-#Menü.hidden {
-    display: none;
+#button:hover i {
+   color: #ffffff;
 }
 
-#Menü:hover {
-    transform: scale(1.35);
+#button i {
+   color: #000000;
 }
+
+
+
 
 .Yan_menü {
     display: flex;
     flex-direction: column;
     flex-wrap: wrap;
-    height: calc(100% - 74px);
+    height: calc(100% - 78px);
     width: 250px;
     position: fixed;
     top: 74px;
     left: -250px;
-    background-color: #333;
+    background-color: #493f36;
     transition: 0.3s;
     z-index: 1000;
+    margin-top: 12px;
 }
 
 .Yan_menü.open {
@@ -131,15 +152,6 @@
 }
 
 .Yan_menü a:hover {
-    background-color: #555;
+    background-color: #ca6e22;
 }
 
-#Buton_kapat {
-    align-self: flex-end;
-    margin: 10px 10px 0 0;
-    background: transparent;
-    border: none;
-    color: white;
-    font-size: 48px;
-    cursor: pointer;
-}
