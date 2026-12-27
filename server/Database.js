@@ -5,6 +5,17 @@ const databasePath = path.join(__dirname, '..', 'database', 'database.db');
 
 const db = new Database(databasePath);
 
+/*
+db.exec(`
+    CREATE TABLE IF NOT EXISTS KediAday (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        name TEXT NOT NULL,
+        breed TEXT,
+        age INTEGER,
+        description TEXT,
+        image TEXT
+    )
+`);
 db.exec(`
     CREATE TABLE IF NOT EXISTS KayıpKediler (
         id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -26,6 +37,7 @@ db.exec(`
         img TEXT
     )
 `);
+*/
 
 module.exports = db;
 
