@@ -13,10 +13,12 @@ body {
     padding: 40px 20px 60px;
 }
 
-.sayfa > h1 {
+.sayfa  h1 {
     color: white;
     text-align: center;
     margin-bottom: 28px;
+    font-size: 100px;
+
 }
 
 .filtre-paneli {
@@ -46,7 +48,7 @@ body {
 .filtre-paneli label {
     display: block;
     margin: 10px 0;
-    color: #333;
+    color: #ffffff;
     cursor: pointer;
 }
 
