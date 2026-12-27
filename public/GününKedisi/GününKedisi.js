@@ -1,27 +1,31 @@
-const sidebar = document.getElementById("Yan_menü");
-
-document.getElementById("Menü").onclick = function() {
-    sidebar.classList.add("open");
-};
-
-document.getElementById("Buton_kapat").onclick = function() {
-    sidebar.classList.remove("open");
-};
 async function getDailyCat() {
+    const fields = {
+        name: document.getElementById('kediİsmi'),
+        breed: document.getElementById('kediTürü'),
+        age: document.getElementById('kediYaşı'),
+        description: document.getElementById('kediAçıklaması'),
+        image: document.getElementById('kediResmi')
+    };
 
-    const response = await fetch('/api/gunun-kedisi');
+    try {
+        const response = await fetch('/api/gunun-kedisi');
 
-    const cat = await response.json();
+        if (!response.ok) {
+            throw new Error(`API hatası: ${response.status}`);
+        }
 
-    document.getElementById('kediİsmi').textContent = cat.name;
+        const cat = await response.json();
 
-    document.getElementById('kediTürü').textContent = cat.breed;
-
-    document.getElementById('kediYaşı').textContent = cat.age;
-
-    document.getElementById('kediAçıklaması').textContent = cat.description;
-
-    document.getElementById('kediResmi').src = cat.image;
+        fields.name.textContent = cat.name;
+        fields.breed.textContent = cat.breed;
+        fields.age.textContent = cat.age;
+        fields.description.textContent = cat.description;
+        fields.image.src = cat.image;
+        fields.image.alt = `${cat.name}, ${cat.breed}`;
+    } catch (error) {
+        console.error('Günün Kedisi verisi yüklenemedi:', error);
+        fields.description.textContent = 'Günün Kedisi verisi yüklenirken bir sorun oluştu.';
+    }
 }
 
 getDailyCat();
