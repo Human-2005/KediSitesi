@@ -33,6 +33,10 @@
             <a href="../Kediklopedi/Kediklopedi.html#KediDavranışı">Kedi Davranışları</a>
             <a href="../Kediklopedi/Kediklopedi.html#KediDesenleri">Tüy Renkleri ve Desenleri</a>
             <a href="../Kediklopedi/Kediklopedi.html#KediTarihi">Kedi Tarihi</a>
+            <a href="#beslenme-aciklama">Beslenme</a>
+            <a href="#tuy-temizlik-aciklama">Tüy ve Temizlik Bakımı</a>
+            <a href="#oyun-egzersiz-aciklama">Oyun ve Egzersiz</a>
+            <a href="#saglik-aciklama">Sağlık ve Veteriner Kontrolleri</a>
         </aside>
     </div>
 
@@ -43,44 +47,58 @@
         </section>
 
         <section class="bakim-kartlari">
-            <article class="bakim-karti">
+            <a class="bakim-karti" href="#beslenme-aciklama">
                 <img src="../Görseller/Beslenme.jpg" alt="Beslenen kediler">
                 <div class="bakim-bilgileri">
                     <h2>Beslenme</h2>
-                    <p>Kedi yaşına ve ihtiyaçlarına uygun kaliteli mama seçin.</p>
-                    <p>Temiz suyu her zaman erişilebilir tutun.</p>
-                    <p>Beslenme saatlerini düzenli ve kontrollü sağlayın.</p>
                 </div>
-            </article>
+            </a>
 
-            <article class="bakim-karti">
+            <a class="bakim-karti" href="#tuy-temizlik-aciklama">
                 <img src="../Görseller/temizlik.jpg" alt="Tüy bakımı yapan kedi">
                 <div class="bakim-bilgileri">
                     <h2>Tüy ve Temizlik Bakımı</h2>
-                    <p>Tüyleri düzenli tarayarak dökülme ve düğümlenmeyi azaltın.</p>
-                    <p>Tırnakları ihtiyaca göre güvenli şekilde kesin.</p>
-                    <p>Kum kabını temiz tutun ve düzenli kontrol edin.</p>
                 </div>
-            </article>
+            </a>
 
-            <article class="bakim-karti">
+            <a class="bakim-karti" href="#oyun-egzersiz-aciklama">
                 <img src="../Görseller/Egzersiz.jpg" alt="Oyun oynayan kedi">
                 <div class="bakim-bilgileri">
                     <h2>Oyun ve Egzersiz</h2>
-                    <p>Kedinize her gün kısa ve aktif oyun zamanı ayırın.</p>
-                    <p>Yaşına uygun güvenli oyuncaklar kullanın.</p>
-                    <p>Egzersiz, kilo kontrolü ve zihinsel aktivite sağlar.</p>
                 </div>
-            </article>
+            </a>
 
-            <article class="bakim-karti">
+            <a class="bakim-karti" href="#saglik-aciklama">
                 <img src="../Görseller/sağlık.jpg" alt="Veteriner kontrolü">
                 <div class="bakim-bilgileri">
                     <h2>Sağlık ve Veteriner Kontrolleri</h2>
-                    <p>Aşı takvimini düzenli olarak takip edin.</p>
-                    <p>Parazit kontrollerini veteriner önerilerine göre yapın.</p>
-                    <p>Düzenli veteriner ziyaretlerini ihmal etmeyin.</p>
                 </div>
+            </a>
+        </section>
+
+        <section class="bakim-aciklamalari">
+            <article id="beslenme-aciklama" class="bakim-aciklama">
+                <h2>Beslenme</h2>
+                <p>Kedi yaşına ve ihtiyaçlarına uygun kaliteli mama seçilmelidir. Temiz su her zaman ulaşılabilir olmalıdır.</p>
+                <p>Beslenme saatleri düzenli tutulmalı ve porsiyonlar kontrol edilmelidir.</p>
+            </article>
+
+            <article id="tuy-temizlik-aciklama" class="bakim-aciklama">
+                <h2>Tüy ve Temizlik Bakımı</h2>
+                <p>Tüyler düzenli taranmalı, tırnaklar gerekli olduğunda kesilmeli ve kum kabı temiz tutulmalıdır.</p>
+                <p>Bu rutinler kedinin rahatlığı ve temizliği için önemlidir.</p>
+            </article>
+
+            <article id="oyun-egzersiz-aciklama" class="bakim-aciklama">
+                <h2>Oyun ve Egzersiz</h2>
+                <p>Kedilere her gün kısa ve güvenli oyun süreleri verilmelidir. Oyuncaklar kedinin yaşına uygun seçilmelidir.</p>
+                <p>Düzenli hareket kilo kontrolünü ve zihinsel aktiviteyi destekler.</p>
+            </article>
+
+            <article id="saglik-aciklama" class="bakim-aciklama">
+                <h2>Sağlık ve Veteriner Kontrolleri</h2>
+                <p>Aşı takibi, parazit kontrolleri ve rutin veteriner ziyaretleri ihmal edilmemelidir.</p>
+                <p>Beslenme, davranış veya sağlıkta değişiklik fark edilirse veterinere danışılmalıdır.</p>
             </article>
         </section>
     </main>
@@ -93,5 +111,6 @@
         </footer>
     </div>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="../Components/layout.js"></script>
 </body>
 </html>

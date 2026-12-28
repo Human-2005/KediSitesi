@@ -30,48 +30,84 @@ body {
 .bakim-baslik p {
     margin: 0;
     color: #ffffff;
-    font-size: 18px;
+    font-size: 20px;
+    font-weight: bold;
 }
 
 .bakim-kartlari {
     max-width: 1100px;
     margin: 0 auto;
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 24px;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
 }
 
 .bakim-karti {
     overflow: hidden;
-    background-color: #ffffff;
+    background-color: #FF8929;
     border: 3px solid #8f4308;
     border-radius: 16px;
+    scroll-margin-top: 120px;
+    color: #333333;
+    text-decoration: none;
+}
+
+.bakim-karti:hover {
+    color: #ffffff;
 }
 
 .bakim-karti img {
     width: 100%;
-    height: 250px;
+    height: 180px;
     display: block;
     object-fit: cover;
 }
 
 .bakim-bilgileri {
-    min-height: 210px;
+    min-height: 58px;
     display: flex;
-    flex-direction: column;
-    gap: 8px;
-    padding: 18px;
-    color: #333333;
+    align-items: center;
+    justify-content: center;
+    padding: 6px 8px;
+    color: #ffffff;
+    text-align: center;
 }
 
 .bakim-bilgileri h2 {
-    margin: 0 0 4px;
-    color: #C5610F;
+    margin: 0;
+    font-size: 23px;
+    font-weight: 900;
+    color: #ffffff;
 }
 
 .bakim-bilgileri p {
     margin: 0;
     line-height: 1.45;
+}
+
+.bakim-aciklamalari {
+    max-width: 1100px;
+    margin: 24px auto 0;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 20px;
+}
+
+.bakim-aciklama {
+    padding: 18px 4px;
+    border-bottom: 2px solid #8f4308;
+    color: #333333;
+    scroll-margin-top: 120px;
+}
+
+.bakim-aciklama h2 {
+    margin: 0 0 10px;
+    color: #C5610F;
+}
+
+.bakim-aciklama p {
+    margin: 0 0 8px;
+    line-height: 1.5;
 }
 
 @media (max-width: 700px) {
@@ -92,7 +128,7 @@ body {
     }
 
     .bakim-karti img {
-        height: 220px;
+        height: 180px;
     }
 
     .bakim-bilgileri {
