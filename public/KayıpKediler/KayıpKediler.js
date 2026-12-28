@@ -19,14 +19,12 @@ fotoğraf.addEventListener('change', function () {
 });
 
 form.addEventListener('submit', function (olay) {
+    olay.preventDefault();
+
     if (!form.checkValidity()) {
-        olay.preventDefault();
         formMesajı.textContent = 'Lütfen tüm zorunlu alanları doldurun.';
         form.reportValidity();
+    } else {
+        formMesajı.textContent = 'Bu statik sürümde kayıt yapılamaz. Veritabanına kaydetmek için sunucu bağlantısı yeniden kurulmalıdır.';
     }
 });
-
-const adresParametreleri = new URLSearchParams(window.location.search);
-if (adresParametreleri.get('kayit') === 'basarili') {
-    formMesajı.textContent = 'Kayıp ilanınız başarıyla kaydedildi.';
-}

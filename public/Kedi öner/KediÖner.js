@@ -9,18 +9,18 @@ class Kedi {
 }
 
 const kediler = [
-    new Kedi("Tekir", "Kısa", "Enerjik", "İlgi isteyen", "/Görseller/Tekir.jpg"),
-    new Kedi("British Shorthair", "Kısa", "Uysal", "Bağımsız", "/Görseller/BritishShorthair.jpg"),
-    new Kedi("Siyam", "Kısa", "Enerjik", "İlgi isteyen", "/Görseller/Siyam.jpg"),
-    new Kedi("İran Kedisi", "Uzun", "Uysal", "İlgi isteyen", "/Görseller/İranKedisi.jpg"),
-    new Kedi("Maine Coon", "Uzun", "Enerjik", "İlgi isteyen", "/Görseller/MaineCoon.jpg"),
-    new Kedi("Russian Blue", "Kısa", "Uysal", "Bağımsız", "/Görseller/RussianBlue.jpg"),
-    new Kedi("Sphynx", "Tüysüz", "Enerjik", "İlgi isteyen", "/Görseller/SfenkKedisi.jpg"),
-    new Kedi("Ankara Kedisi", "Uzun", "Enerjik", "Bağımsız", "/Görseller/AnkaraKedisi.jpg"),
-    new Kedi("Scottish Fold", "Kısa", "Uysal", "İlgi isteyen", "/Görseller/Scottish%20FOld.jpg"),
-    new Kedi("Bengal", "Kısa", "Enerjik", "Bağımsız", "/Görseller/Bengal.jpg"),
-    new Kedi("Ragdoll", "Uzun", "Uysal", "İlgi isteyen", "/Görseller/Ragdoll.jpeg"),
-    new Kedi("Devon Rex", "Kısa", "Enerjik", "İlgi isteyen", "/Görseller/DevonRex.jpg")
+    new Kedi("Tekir", "Kısa", "Enerjik", "İlgi isteyen", "../Görseller/Tekir.jpg"),
+    new Kedi("British Shorthair", "Kısa", "Uysal", "Bağımsız", "../Görseller/BritishShorthair.jpg"),
+    new Kedi("Siyam", "Kısa", "Enerjik", "İlgi isteyen", "../Görseller/Siyam.jpg"),
+    new Kedi("İran Kedisi", "Uzun", "Uysal", "İlgi isteyen", "../Görseller/İranKedisi.jpg"),
+    new Kedi("Maine Coon", "Uzun", "Enerjik", "İlgi isteyen", "../Görseller/MaineCoon.jpg"),
+    new Kedi("Russian Blue", "Kısa", "Uysal", "Bağımsız", "../Görseller/RussianBlue.jpg"),
+    new Kedi("Sphynx", "Tüysüz", "Enerjik", "İlgi isteyen", "../Görseller/SfenkKedisi.jpg"),
+    new Kedi("Ankara Kedisi", "Uzun", "Enerjik", "Bağımsız", "../Görseller/AnkaraKedisi.jpg"),
+    new Kedi("Scottish Fold", "Kısa", "Uysal", "İlgi isteyen", "../Görseller/Scottish%20FOld.jpg"),
+    new Kedi("Bengal", "Kısa", "Enerjik", "Bağımsız", "../Görseller/Bengal.jpg"),
+    new Kedi("Ragdoll", "Uzun", "Uysal", "İlgi isteyen", "../Görseller/Ragdoll.jpeg"),
+    new Kedi("Devon Rex", "Kısa", "Enerjik", "İlgi isteyen", "../Görseller/DevonRex.jpg")
 ];
 
 const filtreFormu = document.getElementById("filtreFormu");
