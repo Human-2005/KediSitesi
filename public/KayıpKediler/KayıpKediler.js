@@ -1,40 +1,32 @@
-async function showLostCats() {
-    const container = document.getElementById('KayıpKediKutuları');
+const form = document.getElementById('kayipIlaniFormu');
+const fotoğraf = document.getElementById('kediFotografi');
+const önizleme = document.getElementById('fotografOnizleme');
+const formMesajı = document.getElementById('formMesaji');
 
-    try {
-        const response = await fetch('/api/kayip-kediler');
-
-        if (!response.ok) {
-            throw new Error('Kayıp kediler alınamadı.');
-        }
-
-        const cats = await response.json();
-        container.textContent = '';
-
-        cats.forEach((cat) => {
-            const card = document.createElement('article');
-            card.className = 'KayıpKediKutusu';
-
-            const image = document.createElement('img');
-            image.src = cat.img;
-            image.alt = cat.isim;
-
-            const info = document.createElement('div');
-            info.className = 'KayıpKediBilgileri';
-
-            info.innerHTML = `
-                <h2>${cat.isim}</h2>
-                <p><strong>Sahip:</strong> ${cat.sahip}</p>
-                <p><strong>Telefon:</strong> ${cat.telefon_no}</p>
-                <p><strong>Son görüldüğü adres:</strong> ${cat.son_goruldugu_adres}</p>
-            `;
-
-            card.append(image, info);
-            container.appendChild(card);
-        });
-    } catch (error) {
-        container.textContent = error.message;
+fotoğraf.addEventListener('change', function () {
+    if (fotoğraf.files.length === 0) {
+        önizleme.className = 'fotograf-onizleme';
+        önizleme.removeAttribute('src');
+        return;
     }
-}
 
-showLostCats();
+    const okuyucu = new FileReader();
+    okuyucu.onload = function (olay) {
+        önizleme.src = olay.target.result;
+        önizleme.className = 'fotograf-onizleme visible';
+    };
+    okuyucu.readAsDataURL(fotoğraf.files[0]);
+});
+
+form.addEventListener('submit', function (olay) {
+    if (!form.checkValidity()) {
+        olay.preventDefault();
+        formMesajı.textContent = 'Lütfen tüm zorunlu alanları doldurun.';
+        form.reportValidity();
+    }
+});
+
+const adresParametreleri = new URLSearchParams(window.location.search);
+if (adresParametreleri.get('kayit') === 'basarili') {
+    formMesajı.textContent = 'Kayıp ilanınız başarıyla kaydedildi.';
+}
