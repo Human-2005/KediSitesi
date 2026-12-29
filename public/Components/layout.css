@@ -186,3 +186,26 @@ html::-webkit-scrollbar {
 .Yan_menü a:hover {
     background-color: #ca6e22;
 }
+
+body .sayfa-aciklama {
+    max-width: 680px;
+    margin: 12px auto 28px;
+    color: #ffffff;
+    font-family: Arial, sans-serif;
+    text-align: center;
+}
+
+body .sayfa-aciklama h2 {
+    margin: 0 0 4px;
+    color: #ffffff;
+    font-family: Arial, sans-serif;
+    font-size: 18px;
+    font-weight: 700;
+}
+
+body .sayfa-aciklama p {
+    margin: 0;
+    color: #ffffff;
+    font-size: 15px;
+    line-height: 1.5;
+}
