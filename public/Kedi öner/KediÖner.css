@@ -13,10 +13,12 @@ body {
     padding: 40px 20px 60px;
 }
 
-.sayfa > h1 {
-    color: white;
+.sayfa  h1 {
+    color: #ffffff;
     text-align: center;
     margin-bottom: 28px;
+    font-size: clamp(38px, 7vw, 82px);
+    font-family: Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
 }
 
 .filtre-paneli {
@@ -31,22 +33,22 @@ body {
     padding: 20px;
 }
 
-.filtre-paneli fieldset {
+.filtre-grubu {
     border: 2px solid white;
     border-radius: 12px;
     padding: 16px;
 }
 
-.filtre-paneli legend {
+.filtre-basligi {
     color: white;
     font-weight: bold;
-    padding: 0 8px;
+    margin-bottom: 12px;
 }
 
 .filtre-paneli label {
     display: block;
     margin: 10px 0;
-    color: #333;
+    color: #ffffff;
     cursor: pointer;
 }
 
@@ -90,7 +92,7 @@ body {
 
 .kedi-kart {
     overflow: hidden;
-    background-color: white;
+    background-color: #ffffff;
     border: 3px solid #8f4308;
     border-radius: 16px;
 }
@@ -111,7 +113,12 @@ body {
 }
 
 .kedi-bilgileri h2 {
+    margin: 0;
     color: #C5610F;
+}
+
+.kedi-bilgileri p {
+    margin: 0;
 }
 
 @media (max-width: 700px) {

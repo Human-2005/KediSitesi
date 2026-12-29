@@ -4,78 +4,6 @@
     box-sizing: border-box;
     
 }
-#Menü {
-    position: fixed;
-    left: 0;
-    top: 50%;
-    transform: translateY(-50%);
-    z-index: 10000;
-    background: transparent;
-    border: none;
-    outline: none;
-    font-size: 48px;
-    font-weight: bold;
-    color: white;
-    cursor: pointer;
-    line-height: 1;
-    padding: 10px;
-    transition: transform 0.25s ease;
-}
-
-#Menü:hover {
-    transform: translateY(-50%) scale(1.35);
-}
-
-#Menü:not(:hover) {
-    transform: translateY(-50%) scale(1);
-}
-.Yan_menü {
-    height: 100%;
-    width: 250px;
-    position: fixed;
-    top: 0;
-    left: -250px;
-    background-color: #333;
-    padding-top: 0;
-    transition: 0.3s;
-    z-index: 100000;
-}
-
-.Yan_menü a {
-    display: block;
-    padding: 15px;
-    color: white;
-    text-decoration: none;
-}
-
-.Yan_menü a:hover {
-    background-color: #555;
-}
-
-.Yan_menü.open {
-    left: 0;
-}
-
-#Buton_kapat {
-    position: absolute;
-    right: 10px;
-    top: 50%;
-    transform: translateY(-50%);
-    background: transparent;
-    border: none;
-    outline: none;
-    color: white;
-    font-size: 48px;
-    font-weight: bold;
-    cursor: pointer;
-    line-height: 1;
-    padding: 10px;
-    transition: transform 0.25s ease;
-}
-
-#Buton_kapat:hover {
-    transform: translateY(-50%) scale(1.35);
-}
 #Başlık {
     color: rgb(255, 255, 255);
     background-color: #C5610F;
@@ -89,7 +17,12 @@
 }
 #Başlık h1{
      font-size: 100px;
+     font-family: Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
 
+}
+
+.İçerik h1 {
+    font-family: Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
 }
 
 #Toplanti {
@@ -120,7 +53,6 @@
     font-size: 20px;
     font-family: Arial, sans-serif;
     padding: 20px;
-    border-radius: 20px;
     color: rgb(255, 255, 255);
 
 }
@@ -134,28 +66,31 @@
 .İçerik li {
     margin-bottom: 12px;
 }
-#Box1 {
+#Biz-Kimiz {
     font-family: sans-serif;
     color:white;
-   background-color:rgb(255, 137, 41);
-   border-radius: 20px;
-   padding: 20px;
+    background-color:rgb(255, 137, 41);
+    border: 3px solid rgba(255, 255, 255, 0.85);
+    border-radius: 20px;
+    padding: 20px;
 }
-#Box2 {
+#Amacimiz {
      font-family: sans-serif;
      color:white;
-   display: flex;
-   padding: 20px;
-   background-color: rgb(255, 137, 41);
-   border-radius: 20px;
-   justify-content: space-between;
+    display: flex;
+    padding: 20px;
+    background-color: rgb(255, 137, 41);
+    border: 3px solid rgba(255, 255, 255, 0.85);
+    border-radius: 20px;
+    justify-content: space-between;
 }
 
-#Box3 {
+#Vizyonumuz {
     font-family: sans-serif;
     color:white;
     padding: 20px;
     background-color:rgb(255, 137, 41);
+    border: 3px solid rgba(255, 255, 255, 0.85);
     border-radius: 20px;
 }
 .site {
@@ -173,22 +108,3 @@
     object-fit: contain;
 }
 
-@media (max-width: 700px) {
-    #Toplanti {
-        height: 300px;
-        border-radius: 20px;
-    }
-
-    #Box2 {
-        flex-direction: column;
-    }
-
-    #Kedi {
-        max-width: 100%;
-        margin: 20px 0 0;
-    }
-
-    .İçerik ul {
-        margin-left: 30px;
-    }
-}

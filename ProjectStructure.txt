@@ -1,33 +1,29 @@
 KediSitesi/
-|-- Database.js
-|-- KayıpKediler.html
-|-- KediÖner.html
-|-- Server.js
-|-- Sidebar.css
-|-- Sidebar.js
-|-- database.db
+|-- database/
+|   `-- database.db
+|-- public/
+|   |-- AnaSayfa/
+|   |   |-- AnaSayfa.css
+|   |   `-- AnaSayfa.html
+|   |-- Components/
+|   |   |-- layout.css
+|   |   `-- layout.js
+|   |-- Görseller/
+|   |-- Kedi öner/
+|   |   |-- KediÖner.css
+|   |   |-- KediÖner.html
+|   |   `-- KediÖner.js
+|   |-- KediBakımı/
+|   |   |-- KediBakımı.css
+|   |   `-- KediBakımı.html
+|   |-- Kediklopedi/
+|   |   |-- Kediklopedi.css
+|   |   `-- Kediklopedi.html
+|   `-- SahiplenmeTesti/
+|       |-- SahiplenmeTesti.css
+|       |-- SahiplenmeTesti.html
+|       `-- SahiplenmeTesti.js
 |-- package.json
 |-- package-lock.json
 |-- ProjectStructure.txt
-|-- css/
-|-- node_modules/
-|-- Görseller/
-|   |-- Toplanti.jpg
-|   |-- cats.png
-|   |-- kady5.jpg
-|   |-- kedy1.jpg
-|   |-- kedy2.jpg
-|   |-- kedy3.jpg
-|   |-- kedy4.jpg
-|   |-- kedy6.jpg
-|   |-- kedy7.jpg
-|   |-- kedy8.jpg
-|   `-- s.jpeg
-|-- GününKedisi/
-|   |-- GününKedisi.css
-|   |-- GününKedisi.html
-|   `-- GününKedisi.js
-`-- Hakkımızda/
-    |-- Hakkımızda.css
-    |-- Hakkımızda.html
-    `-- Hakkımızda.js
+`-- database.zip

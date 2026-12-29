@@ -1,85 +1,232 @@
-const form = document.getElementById('filtreFormu');
-const results = document.getElementById('KediSonuclari');
-const message = document.getElementById('sonucMesaji');
+const filtreFormu = document.getElementById("filtreFormu");
+const sonucMesaji = document.getElementById("sonucMesaji");
+const kediSonuclari = document.getElementById("KediSonuclari");
 
-const filterLabels = {
-    tuy: {
-        uzun: 'Uzun',
-        kisa: 'Kısa',
-        yok: 'Tüysüz'
-    },
-    enerji: {
-        enerjik: 'Enerjik',
-        uysal: 'Uysal'
-    },
-    ilgi: {
-        bagimsiz: 'Bağımsız',
-        ilgi_seven: 'İlgi Seven'
-    }
-};
+function secilenDegeriAl() {
+    const tuyUzun = document.getElementById("tuyUzun");
+    const tuyKisa = document.getElementById("tuyKisa");
+    const tuyYok = document.getElementById("tuyYok");
+    const enerjiEnerjik = document.getElementById("enerjiEnerjik");
+    const enerjiUysal = document.getElementById("enerjiUysal");
+    const ilgiBagimsiz = document.getElementById("ilgiBagimsiz");
+    const ilgiSeven = document.getElementById("ilgiSeven");
 
-form.addEventListener('submit', async (event) => {
-    event.preventDefault();
+    let tuy = "";
+    let enerji = "";
+    let ilgi = "";
 
-    const selected = new FormData(form);
-    const params = new URLSearchParams();
-
-    for (const name of ['tuy', 'enerji', 'ilgi']) {
-        const value = selected.get(name);
-        if (value) {
-            params.set(name, value);
-        }
+    if (tuyUzun.checked) {
+        tuy = "Uzun";
+    } else if (tuyKisa.checked) {
+        tuy = "Kısa";
+    } else if (tuyYok.checked) {
+        tuy = "Tüysüz";
     }
 
-    message.textContent = 'Kediler aranıyor...';
-    results.textContent = '';
-
-    try {
-        const response = await fetch(`/api/kedi-oneri?${params.toString()}`);
-        if (!response.ok) {
-            throw new Error('Kediler yüklenemedi.');
-        }
-
-        const cats = await response.json();
-
-        if (cats.length === 0) {
-            message.textContent = 'Seçimlerinizle eşleşen bir kedi bulunamadı. Filtreleri değiştirebilirsiniz.';
-            return;
-        }
-
-        message.textContent = `${cats.length} kedi bulundu.`;
-
-        for (const cat of cats) {
-            const card = document.createElement('article');
-            card.className = 'kedi-kart';
-
-            const image = document.createElement('img');
-            image.src = cat.img;
-            image.alt = cat.cins;
-
-            const info = document.createElement('div');
-            info.className = 'kedi-bilgileri';
-
-            const title = document.createElement('h2');
-            title.textContent = cat.cins;
-
-            const description = document.createElement('p');
-            description.textContent = cat.aciklama;
-
-            const fur = document.createElement('p');
-            fur.textContent = `Tüy Uzunluğu: ${filterLabels.tuy[cat.tuy] || cat.tuy}`;
-
-            const energy = document.createElement('p');
-            energy.textContent = `Enerji Seviyesi: ${filterLabels.enerji[cat.enerji] || cat.enerji}`;
-
-            const attention = document.createElement('p');
-            attention.textContent = `İlgi İhtiyacı: ${filterLabels.ilgi[cat.ilgi] || cat.ilgi}`;
-
-            info.append(title, description, fur, energy, attention);
-            card.append(image, info);
-            results.appendChild(card);
-        }
-    } catch (error) {
-        message.textContent = error.message;
+    if (enerjiEnerjik.checked) {
+        enerji = "Enerjik";
+    } else if (enerjiUysal.checked) {
+        enerji = "Uysal";
     }
+
+    if (ilgiBagimsiz.checked) {
+        ilgi = "Bağımsız";
+    } else if (ilgiSeven.checked) {
+        ilgi = "İlgi isteyen";
+    }
+
+    return { tuy: tuy, enerji: enerji, ilgi: ilgi };
+}
+
+function kediOneriGoster() {
+    const secimler = secilenDegeriAl();
+
+    if (secimler.tuy == "" || secimler.enerji == "" || secimler.ilgi == "") {
+        sonucMesaji.textContent = "Lütfen üç seçeneği de işaretleyin.";
+        kediSonuclari.innerHTML = "";
+        return;
+    }
+
+    let kartlar = "";
+
+    if (secimler.tuy == "Kısa" && secimler.enerji == "Enerjik" && secimler.ilgi == "İlgi isteyen") {
+        kartlar += `
+            <article class="kedi-kart">
+                <img src="../Görseller/Tekir.jpg" alt="Tekir">
+                <div class="kedi-bilgileri">
+                    <h2>Tekir</h2>
+                    <p>Tüy: Kısa</p>
+                    <p>Enerji: Enerjik</p>
+                    <p>İlgi: İlgi isteyen</p>
+                </div>
+            </article>
+        `;
+    }
+
+    if (secimler.tuy == "Kısa" && secimler.enerji == "Uysal" && secimler.ilgi == "Bağımsız") {
+        kartlar += `
+            <article class="kedi-kart">
+                <img src="../Görseller/BritishShorthair.jpg" alt="British Shorthair">
+                <div class="kedi-bilgileri">
+                    <h2>British Shorthair</h2>
+                    <p>Tüy: Kısa</p>
+                    <p>Enerji: Uysal</p>
+                    <p>İlgi: Bağımsız</p>
+                </div>
+            </article>
+        `;
+    }
+
+    if (secimler.tuy == "Kısa" && secimler.enerji == "Enerjik" && secimler.ilgi == "İlgi isteyen") {
+        kartlar += `
+            <article class="kedi-kart">
+                <img src="../Görseller/Siyam.jpg" alt="Siyam">
+                <div class="kedi-bilgileri">
+                    <h2>Siyam</h2>
+                    <p>Tüy: Kısa</p>
+                    <p>Enerji: Enerjik</p>
+                    <p>İlgi: İlgi isteyen</p>
+                </div>
+            </article>
+        `;
+    }
+
+    if (secimler.tuy == "Uzun" && secimler.enerji == "Uysal" && secimler.ilgi == "İlgi isteyen") {
+        kartlar += `
+            <article class="kedi-kart">
+                <img src="../Görseller/İranKedisi.jpg" alt="İran Kedisi">
+                <div class="kedi-bilgileri">
+                    <h2>İran Kedisi</h2>
+                    <p>Tüy: Uzun</p>
+                    <p>Enerji: Uysal</p>
+                    <p>İlgi: İlgi isteyen</p>
+                </div>
+            </article>
+        `;
+    }
+
+    if (secimler.tuy == "Uzun" && secimler.enerji == "Enerjik" && secimler.ilgi == "İlgi isteyen") {
+        kartlar += `
+            <article class="kedi-kart">
+                <img src="../Görseller/MaineCoon.jpg" alt="Maine Coon">
+                <div class="kedi-bilgileri">
+                    <h2>Maine Coon</h2>
+                    <p>Tüy: Uzun</p>
+                    <p>Enerji: Enerjik</p>
+                    <p>İlgi: İlgi isteyen</p>
+                </div>
+            </article>
+        `;
+    }
+
+    if (secimler.tuy == "Kısa" && secimler.enerji === "Uysal" && secimler.ilgi == "Bağımsız") {
+        kartlar += `
+            <article class="kedi-kart">
+                <img src="../Görseller/RussianBlue.jpg" alt="Russian Blue">
+                <div class="kedi-bilgileri">
+                    <h2>Russian Blue</h2>
+                    <p>Tüy: Kısa</p>
+                    <p>Enerji: Uysal</p>
+                    <p>İlgi: Bağımsız</p>
+                </div>
+            </article>
+        `;
+    }
+
+    if (secimler.tuy == "Tüysüz" && secimler.enerji == "Enerjik" && secimler.ilgi == "İlgi isteyen") {
+        kartlar += `
+            <article class="kedi-kart">
+                <img src="../Görseller/SfenkKedisi.jpg" alt="Sphynx">
+                <div class="kedi-bilgileri">
+                    <h2>Sphynx</h2>
+                    <p>Tüy: Tüysüz</p>
+                    <p>Enerji: Enerjik</p>
+                    <p>İlgi: İlgi isteyen</p>
+                </div>
+            </article>
+        `;
+    }
+
+    if (secimler.tuy == "Uzun" && secimler.enerji == "Enerjik" && secimler.ilgi == "Bağımsız") {
+        kartlar += `
+            <article class="kedi-kart">
+                <img src="../Görseller/AnkaraKedisi.jpg" alt="Ankara Kedisi">
+                <div class="kedi-bilgileri">
+                    <h2>Ankara Kedisi</h2>
+                    <p>Tüy: Uzun</p>
+                    <p>Enerji: Enerjik</p>
+                    <p>İlgi: Bağımsız</p>
+                </div>
+            </article>
+        `;
+    }
+
+    if (secimler.tuy == "Kısa" && secimler.enerji == "Uysal" && secimler.ilgi == "İlgi isteyen") {
+        kartlar += `
+            <article class="kedi-kart">
+                <img src="../Görseller/Scottish%20FOld.jpg" alt="Scottish Fold">
+                <div class="kedi-bilgileri">
+                    <h2>Scottish Fold</h2>
+                    <p>Tüy: Kısa</p>
+                    <p>Enerji: Uysal</p>
+                    <p>İlgi: İlgi isteyen</p>
+                </div>
+            </article>
+        `;
+    }
+
+    if (secimler.tuy == "Kısa" && secimler.enerji == "Enerjik" && secimler.ilgi == "Bağımsız") {
+        kartlar += `
+            <article class="kedi-kart">
+                <img src="../Görseller/Bengal.jpg" alt="Bengal">
+                <div class="kedi-bilgileri">
+                    <h2>Bengal</h2>
+                    <p>Tüy: Kısa</p>
+                    <p>Enerji: Enerjik</p>
+                    <p>İlgi: Bağımsız</p>
+                </div>
+            </article>
+        `;
+    }
+
+    if (secimler.tuy == "Uzun" && secimler.enerji == "Uysal" && secimler.ilgi == "İlgi isteyen") {
+        kartlar += `
+            <article class="kedi-kart">
+                <img src="../Görseller/Ragdoll.jpeg" alt="Ragdoll">
+                <div class="kedi-bilgileri">
+                    <h2>Ragdoll</h2>
+                    <p>Tüy: Uzun</p>
+                    <p>Enerji: Uysal</p>
+                    <p>İlgi: İlgi isteyen</p>
+                </div>
+            </article>
+        `;
+    }
+
+    if (secimler.tuy == "Kısa" && secimler.enerji === "Enerjik" && secimler.ilgi === "İlgi isteyen") {
+        kartlar += `
+            <article class="kedi-kart">
+                <img src="../Görseller/DevonRex.jpg" alt="Devon Rex">
+                <div class="kedi-bilgileri">
+                    <h2>Devon Rex</h2>
+                    <p>Tüy: Kısa</p>
+                    <p>Enerji: Enerjik</p>
+                    <p>İlgi: İlgi isteyen</p>
+                </div>
+            </article>
+        `;
+    }
+
+    if (kartlar == "") {
+        sonucMesaji.textContent = "Seçimlerinizle eşleşen bir kedi bulunamadı.";
+        kediSonuclari.innerHTML = "";
+    } else {
+        sonucMesaji.textContent = "";
+        kediSonuclari.innerHTML = kartlar;
+    }
+}
+
+filtreFormu.addEventListener("submit", function (olay) {
+    olay.preventDefault();
+    kediOneriGoster();
 });
