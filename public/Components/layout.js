@@ -1,22 +1,18 @@
-const yanMenü = document.getElementById("Yan_menü");
+const yanMenu = document.getElementById("Yan_menü");
 const menuButonu = document.getElementById("button");
 
-if (yanMenü && menuButonu) {
+if (yanMenu && menuButonu) {
     menuButonu.onclick = function () {
-        if (yanMenü.className === "Yan_menü") {
-            yanMenü.className = "Yan_menü open";
-            menuButonu.setAttribute("aria-expanded", "true");
-            menuButonu.setAttribute("aria-label", "Menüyü kapat");
-        } else {
-            yanMenü.className = "Yan_menü";
-            menuButonu.setAttribute("aria-expanded", "false");
-            menuButonu.setAttribute("aria-label", "Menüyü aç");
-        }
+        yanMenu.classList.toggle("open");
+        menuButonu.setAttribute("aria-expanded", yanMenu.classList.contains("open"));
+        menuButonu.setAttribute("aria-label", yanMenu.classList.contains("open") ? "Menüyü kapat" : "Menüyü aç");
     };
 
-    for (let i = 0; i < yanMenü.getElementsByTagName("a").length; i++) {
-        yanMenü.getElementsByTagName("a")[i].onclick = function () {
-            yanMenü.className = "Yan_menü";
+    const menuLinkleri = yanMenu.getElementsByTagName("a");
+
+    for (let i = 0; i < menuLinkleri.length; i++) {
+        menuLinkleri[i].onclick = function () {
+            yanMenu.classList.remove("open");
             menuButonu.setAttribute("aria-expanded", "false");
             menuButonu.setAttribute("aria-label", "Menüyü aç");
         };

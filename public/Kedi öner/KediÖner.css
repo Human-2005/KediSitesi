@@ -18,6 +18,7 @@ body {
     text-align: center;
     margin-bottom: 28px;
     font-size: clamp(38px, 7vw, 82px);
+    font-family: Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
 }
 
 .filtre-paneli {

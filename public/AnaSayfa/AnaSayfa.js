@@ -1,9 +1,8 @@
-const yanMenü = document.getElementById("Yan_menü");
+const yanMenu = document.getElementById("Yan_menü");
+const menuButonu = document.getElementById("button");
 
-document.getElementById("Menü").onclick = function() {
-    yanMenü.classList.add("open");
-};
-
-document.getElementById("Buton_kapat").onclick = function() {
-    yanMenü.classList.remove("open");
-};
+if (yanMenu && menuButonu) {
+    menuButonu.onclick = function () {
+        yanMenu.classList.toggle("open");
+    };
+}

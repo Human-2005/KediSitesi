@@ -22,7 +22,7 @@ body {
 .bakim-baslik h1 {
     margin-bottom: 10px;
     color: #ffffff;
-    font-family: Georgia, "Times New Roman", serif;
+    font-family: Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
     font-size: clamp(42px, 7vw, 82px);
     font-weight: 900;
 }
@@ -37,12 +37,15 @@ body {
 .bakim-kartlari {
     max-width: 1100px;
     margin: 0 auto;
+    padding: 0;
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 16px;
+    list-style: none;
 }
 
 .bakim-karti {
+    display: block;
     overflow: hidden;
     background-color: #FF8929;
     border: 3px solid #8f4308;
@@ -88,26 +91,81 @@ body {
 .bakim-aciklamalari {
     max-width: 1100px;
     margin: 24px auto 0;
+    padding: 0;
     display: grid;
     grid-template-columns: 1fr;
     gap: 20px;
+    list-style: none;
 }
 
 .bakim-aciklama {
-    padding: 18px 4px;
-    border-bottom: 2px solid #8f4308;
-    color: #333333;
+    padding: 4px 18px;
+    border: 3px solid #ffffff;
+    border-radius: 10px;
+    background: #a34900;
+    color: #ffffff;
     scroll-margin-top: 120px;
 }
 
 .bakim-aciklama h2 {
-    margin: 0 0 10px;
-    color: #C5610F;
+    width: fit-content;
+    margin: -10px 0 4px;
+    padding: 8px 14px;
+    border: 3px solid #8f4308;
+    border-radius: 8px;
+    background: #ffffff;
+    color: #000000;
+    font-size: 26px;
+    font-family: Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
 }
 
-.bakim-aciklama p {
-    margin: 0 0 8px;
-    line-height: 1.5;
+.bakim-aciklama ul {
+    margin: 0;
+    padding-left: 6px;
+    color: #ffffff;
+    font-size: 18px;
+    font-weight: bold;
+    line-height: 1.7;
+}
+
+#beslenme-aciklama {
+    display: block;
+}
+
+.beslenme-icerik {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 230px;
+    align-items: center;
+    gap: 16px;
+}
+
+.beslenme-gorsel {
+    width: 230px;
+    max-width: 100%;
+    height: auto;
+    display: block;
+    justify-self: start;
+    margin-top: -35px;
+}
+
+.bakim-icerik {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 230px;
+    align-items: center;
+    gap: 16px;
+}
+
+.bakim-gorsel {
+    width: 230px;
+    max-width: 100%;
+    height: auto;
+    display: block;
+    justify-self: end;
+    margin-top: -30px;
+}
+
+.bakim-aciklama ul li {
+    margin-bottom: 30px;
 }
 
 @media (max-width: 700px) {
@@ -130,6 +188,22 @@ body {
     .bakim-karti img {
         height: 180px;
     }
+
+    .beslenme-icerik {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .bakim-icerik {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .beslenme-gorsel {
+        width: 230px;
+        justify-self: end;
+    }
+
 
     .bakim-bilgileri {
         min-height: auto;
