@@ -2,9 +2,9 @@ KediSitesi/
 |-- database/
 |   `-- database.db
 |-- public/
+|   |-- index.html
 |   |-- AnaSayfa/
-|   |   |-- AnaSayfa.css
-|   |   `-- AnaSayfa.html
+|   |   `-- AnaSayfa.css
 |   |-- Components/
 |   |   |-- layout.css
 |   |   `-- layout.js
