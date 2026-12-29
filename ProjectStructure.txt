@@ -3,8 +3,8 @@ KediSitesi/
 |   `-- database.db
 |-- public/
 |   |-- index.html
-|   |-- AnaSayfa/
-|   |   `-- AnaSayfa.css
+|   |-- index/
+|   |   `-- index.css
 |   |-- Components/
 |   |   |-- layout.css
 |   |   `-- layout.js
