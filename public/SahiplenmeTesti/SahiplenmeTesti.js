@@ -1,3 +1,4 @@
+
 const form = document.getElementById('hazirlikFormu');
 const formMesaji = document.getElementById('formMesaji');
 const sonucBolumu = document.getElementById('sonucBolumu');
@@ -10,80 +11,86 @@ function degerlendirmeYap(cevaplar) {
     let puan = 0;
     const oneriler = [];
 
+    // Zaman değerlendirmesi
     if (cevaplar.get('zaman') === 'az') {
         puan -= 2;
-        oneriler.push('Günlük oyun, bakım ve birlikte zaman için düzenli bir rutin oluştur. Bir saatten az zaman ayırabiliyorsan destek planı yap.');
+        oneriler.push('Günlük oyun, bakım ve birlikte zaman için düzenli bir rutin oluştur.');
     } else if (cevaplar.get('zaman') === 'orta') {
         puan += 1;
-        oneriler.push('Ayırabildiğin zamanı oyun, bakım ve birlikte dinlenme için günlük rutine böl.');
+        oneriler.push('Ayırabildiğin zamanı oyun, bakım ve dinlenme için günlük rutine böl.');
     } else {
         puan += 2;
-        oneriler.push('Ayırabildiğin zaman güzel bir başlangıç; oyun ve bakım rutinini düzenli sürdürmeye çalış.');
+        oneriler.push('Ayırabildiğin zamanı düzenli oyun ve bakım için kullan.');
     }
 
+    // Ev değerlendirmesi
     if (cevaplar.get('ev') === 'apartman') {
-        oneriler.push('Apartmanda da mutlu bir yaşam mümkündür. Tırmanma alanı, tırmalama tahtası ve oyunla ev ortamını zenginleştir.');
+        oneriler.push('Apartmanda tırmanma alanı, tırmalama tahtası ve oyunla kedine uygun bir ortam oluştur.');
     } else {
-        oneriler.push('Bahçeli evde de kedinin dışarıya güvenli ve kontrollü erişimini planla; pencere ve balkon güvenliğini kontrol et.');
+        oneriler.push('Bahçeli evde kedinin güvenliğini ve kontrollü dışarı erişimini planla.');
     }
 
+    // Bütçe değerlendirmesi
     if (cevaplar.get('butce') === 'sinirli') {
         puan -= 2;
-        oneriler.push('Mama, kum, rutin kontroller ve beklenmedik veteriner giderlerini düşünerek gerçekçi bir bütçe ve acil durum birikimi planla.');
+        oneriler.push('Mama, kum ve veteriner giderleri için gerçekçi bir bütçe oluştur.');
     } else if (cevaplar.get('butce') === 'orta') {
         puan += 1;
-        oneriler.push('Düzenli masraflara ek olarak ani veteriner ihtiyaçları için bütçende pay ayır.');
+        oneriler.push('Beklenmedik veteriner masrafları için bütçende pay ayır.');
     } else {
         puan += 2;
-        oneriler.push('Bütçende mama ve kumun yanında rutin kontroller ile beklenmedik veteriner masraflarına da yer ver.');
+        oneriler.push('Mama ve kumun yanında veteriner masraflarını da bütçene dahil et.');
     }
 
+    // Deneyim değerlendirmesi
     if (cevaplar.get('deneyim') === 'ilk') {
         puan -= 1;
-        oneriler.push('İlk kedin olacaksa temel bakım, davranışlar ve aşılar hakkında güvenilir kaynaklardan bilgi edin; barınak veya veterinerden destek al.');
+        oneriler.push('İlk kedin olacaksa temel bakım ve kedi davranışları hakkında bilgi edin.');
     } else {
         puan += 1;
-        oneriler.push('Önceki deneyimini yeni kedinin karakterine ve bireysel ihtiyaçlarına göre uyarlamayı unutma.');
+        oneriler.push('Önceki deneyimini yeni kedinin ihtiyaçlarına göre uyarlamayı unutma.');
     }
 
+    // Veteriner değerlendirmesi
     if (cevaplar.get('veteriner') === 'evet') {
         puan += 2;
-        oneriler.push('Rutin kontroller ve acil durumlar için ulaşabileceğin veteriner kliniğini önceden belirle.');
+        oneriler.push('Rutin kontroller ve acil durumlar için bir veteriner belirle.');
     } else if (cevaplar.get('veteriner') === 'hayir') {
         puan -= 3;
-        oneriler.push('Veteriner bakımını üstlenmeye hazır olmadan sahiplenmeyi ertele; ulaşım ve masraflar için bir plan oluştur.');
+        oneriler.push('Veteriner bakımını karşılayabileceğin bir plan oluşturmadan sahiplenme.');
     } else {
         puan -= 1;
-        oneriler.push('Yakınındaki veterinerleri, ulaşım ve masraf seçeneklerini araştırıp acil durum planı yap.');
+        oneriler.push('Yakınındaki veterinerleri ve ulaşım seçeneklerini araştır.');
     }
+
+    // Sonucu belirle
+    let baslik;
+    let aciklama;
 
     if (puan >= 5) {
-        return {
-            baslik: 'Sahiplenmeye İyi Hazırlanmış Görünüyorsun',
-            aciklama: 'Yanıtların, bir kedinin temel ihtiyaçlarını karşılamak için sağlam bir başlangıç yaptığını gösteriyor.',
-            oneriler: oneriler
-        };
-    }
-
-    if (puan >= 1) {
-        return {
-            baslik: 'Biraz Daha Hazırlık Faydalı Olabilir',
-            aciklama: 'Bazı konularda iyi bir başlangıcın var. Sahiplenmeden önce aşağıdaki noktaları planlamak sana yardımcı olabilir.',
-            oneriler: oneriler
-        };
+        baslik = 'Sahiplenmeye İyi Hazırlanmış Görünüyorsun';
+        aciklama = 'Yanıtların, bir kedinin temel ihtiyaçlarını karşılamak için sağlam bir başlangıç yaptığını gösteriyor.';
+    } else if (puan >= 1) {
+        baslik = 'Biraz Daha Hazırlık Faydalı Olabilir';
+        aciklama = 'Bazı konularda iyi bir başlangıcın var. Sahiplenmeden önce aşağıdaki noktaları planlayabilirsin.';
+    } else {
+        baslik = 'Daha Fazla Hazırlık Önerilir';
+        aciklama = 'Bazı temel ihtiyaçlar için hazırlık yapmak hem sen hem de kedi için daha sağlıklı olacaktır.';
     }
 
     return {
-        baslik: 'Daha Fazla Hazırlık Önerilir',
-        aciklama: 'Şu an bazı temel ihtiyaçlar için hazırlık yapmak, hem sen hem de sahipleneceğin kedi için daha sağlıklı olacaktır.',
+        baslik: baslik,
+        aciklama: aciklama,
         oneriler: oneriler
     };
 }
 
+// Form değiştiğinde hata mesajını temizle
 form.addEventListener('change', function () {
     formMesaji.textContent = '';
 });
 
+// Form gönderildiğinde
 form.addEventListener('submit', function (olay) {
     olay.preventDefault();
 
@@ -93,9 +100,12 @@ form.addEventListener('submit', function (olay) {
         return;
     }
 
-    const sonuc = degerlendirmeYap(new FormData(form));
+    const cevaplar = new FormData(form);
+    const sonuc = degerlendirmeYap(cevaplar);
+
     sonucBasligi.textContent = sonuc.baslik;
     sonucAciklamasi.textContent = sonuc.aciklama;
+
     onerilerListesi.innerHTML = '';
 
     sonuc.oneriler.forEach(function (oneri) {
@@ -109,6 +119,7 @@ form.addEventListener('submit', function (olay) {
     sonucBolumu.scrollIntoView({ behavior: 'smooth', block: 'start' });
 });
 
+// Formu yeniden başlat
 yenidenBaslatButonu.addEventListener('click', function () {
     form.reset();
     formMesaji.textContent = '';
