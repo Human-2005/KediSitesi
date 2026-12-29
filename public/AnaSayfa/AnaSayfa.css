@@ -66,7 +66,7 @@
 .İçerik li {
     margin-bottom: 12px;
 }
-#Box1 {
+#Biz-Kimiz {
     font-family: sans-serif;
     color:white;
     background-color:rgb(255, 137, 41);
@@ -74,7 +74,7 @@
     border-radius: 20px;
     padding: 20px;
 }
-#Box2 {
+#Amacimiz {
      font-family: sans-serif;
      color:white;
     display: flex;
@@ -85,7 +85,7 @@
     justify-content: space-between;
 }
 
-#Box3 {
+#Vizyonumuz {
     font-family: sans-serif;
     color:white;
     padding: 20px;
@@ -108,22 +108,3 @@
     object-fit: contain;
 }
 
-@media (max-width: 700px) {
-    #Toplanti {
-        height: 300px;
-        border-radius: 20px;
-    }
-
-    #Box2 {
-        flex-direction: column;
-    }
-
-    #Kedi {
-        max-width: 100%;
-        margin: 20px 0 0;
-    }
-
-    .İçerik ul {
-        margin-left: 30px;
-    }
-}

@@ -61,8 +61,7 @@ function degerlendirmeYap(cevaplar) {
         return {
             baslik: 'Sahiplenmeye İyi Hazırlanmış Görünüyorsun',
             aciklama: 'Yanıtların, bir kedinin temel ihtiyaçlarını karşılamak için sağlam bir başlangıç yaptığını gösteriyor.',
-            oneriler: oneriler,
-            durum: 'hazir'
+            oneriler: oneriler
         };
     }
 
@@ -70,16 +69,14 @@ function degerlendirmeYap(cevaplar) {
         return {
             baslik: 'Biraz Daha Hazırlık Faydalı Olabilir',
             aciklama: 'Bazı konularda iyi bir başlangıcın var. Sahiplenmeden önce aşağıdaki noktaları planlamak sana yardımcı olabilir.',
-            oneriler: oneriler,
-            durum: 'hazirlaniyor'
+            oneriler: oneriler
         };
     }
 
     return {
         baslik: 'Daha Fazla Hazırlık Önerilir',
         aciklama: 'Şu an bazı temel ihtiyaçlar için hazırlık yapmak, hem sen hem de sahipleneceğin kedi için daha sağlıklı olacaktır.',
-        oneriler: oneriler,
-        durum: 'hazir-degil'
+        oneriler: oneriler
     };
 }
 
@@ -99,8 +96,7 @@ form.addEventListener('submit', function (olay) {
     const sonuc = degerlendirmeYap(new FormData(form));
     sonucBasligi.textContent = sonuc.baslik;
     sonucAciklamasi.textContent = sonuc.aciklama;
-    sonucBolumu.dataset.durum = sonuc.durum;
-    onerilerListesi.replaceChildren();
+    onerilerListesi.innerHTML = '';
 
     sonuc.oneriler.forEach(function (oneri) {
         const listeOgesi = document.createElement('li');
@@ -117,8 +113,6 @@ yenidenBaslatButonu.addEventListener('click', function () {
     form.reset();
     formMesaji.textContent = '';
     sonucBolumu.hidden = true;
-    sonucBolumu.removeAttribute('data-durum');
-    onerilerListesi.replaceChildren();
+    onerilerListesi.innerHTML = '';
     form.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    form.querySelector('input[type="radio"]').focus();
 });

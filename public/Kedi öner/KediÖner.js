@@ -1,28 +1,3 @@
-class Kedi {
-    constructor(cins, tuy, enerji, ilgi, resim) {
-        this.cins = cins;
-        this.tuy = tuy;
-        this.enerji = enerji;
-        this.ilgi = ilgi;
-        this.resim = resim;
-    }
-}
-
-const kediler = [
-    new Kedi("Tekir", "Kısa", "Enerjik", "İlgi isteyen", "../Görseller/Tekir.jpg"),
-    new Kedi("British Shorthair", "Kısa", "Uysal", "Bağımsız", "../Görseller/BritishShorthair.jpg"),
-    new Kedi("Siyam", "Kısa", "Enerjik", "İlgi isteyen", "../Görseller/Siyam.jpg"),
-    new Kedi("İran Kedisi", "Uzun", "Uysal", "İlgi isteyen", "../Görseller/İranKedisi.jpg"),
-    new Kedi("Maine Coon", "Uzun", "Enerjik", "İlgi isteyen", "../Görseller/MaineCoon.jpg"),
-    new Kedi("Russian Blue", "Kısa", "Uysal", "Bağımsız", "../Görseller/RussianBlue.jpg"),
-    new Kedi("Sphynx", "Tüysüz", "Enerjik", "İlgi isteyen", "../Görseller/SfenkKedisi.jpg"),
-    new Kedi("Ankara Kedisi", "Uzun", "Enerjik", "Bağımsız", "../Görseller/AnkaraKedisi.jpg"),
-    new Kedi("Scottish Fold", "Kısa", "Uysal", "İlgi isteyen", "../Görseller/Scottish%20FOld.jpg"),
-    new Kedi("Bengal", "Kısa", "Enerjik", "Bağımsız", "../Görseller/Bengal.jpg"),
-    new Kedi("Ragdoll", "Uzun", "Uysal", "İlgi isteyen", "../Görseller/Ragdoll.jpeg"),
-    new Kedi("Devon Rex", "Kısa", "Enerjik", "İlgi isteyen", "../Görseller/DevonRex.jpg")
-];
-
 const filtreFormu = document.getElementById("filtreFormu");
 const sonucMesaji = document.getElementById("sonucMesaji");
 const kediSonuclari = document.getElementById("KediSonuclari");
@@ -66,39 +41,187 @@ function secilenDegeriAl() {
 function kediOneriGoster() {
     const secimler = secilenDegeriAl();
 
-    if (secimler.tuy === "" || secimler.enerji === "" || secimler.ilgi === "") {
+    if (secimler.tuy == "" || secimler.enerji == "" || secimler.ilgi == "") {
         sonucMesaji.textContent = "Lütfen üç seçeneği de işaretleyin.";
         kediSonuclari.innerHTML = "";
         return;
     }
 
-    let bulunanKediSayisi = 0;
     let kartlar = "";
 
-    for (let i = 0; i < kediler.length; i++) {
-        if (kediler[i].tuy === secimler.tuy &&
-            kediler[i].enerji === secimler.enerji &&
-            kediler[i].ilgi === secimler.ilgi) {
-            bulunanKediSayisi++;
-            kartlar += `
-                <article class="kedi-kart">
-                    <img src="${kediler[i].resim}" alt="${kediler[i].cins}">
-                    <div class="kedi-bilgileri">
-                        <h2>${kediler[i].cins}</h2>
-                        <p>Tüy: ${kediler[i].tuy}</p>
-                        <p>Enerji: ${kediler[i].enerji}</p>
-                        <p>İlgi: ${kediler[i].ilgi}</p>
-                    </div>
-                </article>
-            `;
-        }
+    if (secimler.tuy == "Kısa" && secimler.enerji == "Enerjik" && secimler.ilgi == "İlgi isteyen") {
+        kartlar += `
+            <article class="kedi-kart">
+                <img src="../Görseller/Tekir.jpg" alt="Tekir">
+                <div class="kedi-bilgileri">
+                    <h2>Tekir</h2>
+                    <p>Tüy: Kısa</p>
+                    <p>Enerji: Enerjik</p>
+                    <p>İlgi: İlgi isteyen</p>
+                </div>
+            </article>
+        `;
     }
 
-    if (bulunanKediSayisi === 0) {
+    if (secimler.tuy == "Kısa" && secimler.enerji == "Uysal" && secimler.ilgi == "Bağımsız") {
+        kartlar += `
+            <article class="kedi-kart">
+                <img src="../Görseller/BritishShorthair.jpg" alt="British Shorthair">
+                <div class="kedi-bilgileri">
+                    <h2>British Shorthair</h2>
+                    <p>Tüy: Kısa</p>
+                    <p>Enerji: Uysal</p>
+                    <p>İlgi: Bağımsız</p>
+                </div>
+            </article>
+        `;
+    }
+
+    if (secimler.tuy == "Kısa" && secimler.enerji == "Enerjik" && secimler.ilgi == "İlgi isteyen") {
+        kartlar += `
+            <article class="kedi-kart">
+                <img src="../Görseller/Siyam.jpg" alt="Siyam">
+                <div class="kedi-bilgileri">
+                    <h2>Siyam</h2>
+                    <p>Tüy: Kısa</p>
+                    <p>Enerji: Enerjik</p>
+                    <p>İlgi: İlgi isteyen</p>
+                </div>
+            </article>
+        `;
+    }
+
+    if (secimler.tuy == "Uzun" && secimler.enerji == "Uysal" && secimler.ilgi == "İlgi isteyen") {
+        kartlar += `
+            <article class="kedi-kart">
+                <img src="../Görseller/İranKedisi.jpg" alt="İran Kedisi">
+                <div class="kedi-bilgileri">
+                    <h2>İran Kedisi</h2>
+                    <p>Tüy: Uzun</p>
+                    <p>Enerji: Uysal</p>
+                    <p>İlgi: İlgi isteyen</p>
+                </div>
+            </article>
+        `;
+    }
+
+    if (secimler.tuy == "Uzun" && secimler.enerji == "Enerjik" && secimler.ilgi == "İlgi isteyen") {
+        kartlar += `
+            <article class="kedi-kart">
+                <img src="../Görseller/MaineCoon.jpg" alt="Maine Coon">
+                <div class="kedi-bilgileri">
+                    <h2>Maine Coon</h2>
+                    <p>Tüy: Uzun</p>
+                    <p>Enerji: Enerjik</p>
+                    <p>İlgi: İlgi isteyen</p>
+                </div>
+            </article>
+        `;
+    }
+
+    if (secimler.tuy == "Kısa" && secimler.enerji === "Uysal" && secimler.ilgi == "Bağımsız") {
+        kartlar += `
+            <article class="kedi-kart">
+                <img src="../Görseller/RussianBlue.jpg" alt="Russian Blue">
+                <div class="kedi-bilgileri">
+                    <h2>Russian Blue</h2>
+                    <p>Tüy: Kısa</p>
+                    <p>Enerji: Uysal</p>
+                    <p>İlgi: Bağımsız</p>
+                </div>
+            </article>
+        `;
+    }
+
+    if (secimler.tuy == "Tüysüz" && secimler.enerji == "Enerjik" && secimler.ilgi == "İlgi isteyen") {
+        kartlar += `
+            <article class="kedi-kart">
+                <img src="../Görseller/SfenkKedisi.jpg" alt="Sphynx">
+                <div class="kedi-bilgileri">
+                    <h2>Sphynx</h2>
+                    <p>Tüy: Tüysüz</p>
+                    <p>Enerji: Enerjik</p>
+                    <p>İlgi: İlgi isteyen</p>
+                </div>
+            </article>
+        `;
+    }
+
+    if (secimler.tuy == "Uzun" && secimler.enerji == "Enerjik" && secimler.ilgi == "Bağımsız") {
+        kartlar += `
+            <article class="kedi-kart">
+                <img src="../Görseller/AnkaraKedisi.jpg" alt="Ankara Kedisi">
+                <div class="kedi-bilgileri">
+                    <h2>Ankara Kedisi</h2>
+                    <p>Tüy: Uzun</p>
+                    <p>Enerji: Enerjik</p>
+                    <p>İlgi: Bağımsız</p>
+                </div>
+            </article>
+        `;
+    }
+
+    if (secimler.tuy == "Kısa" && secimler.enerji == "Uysal" && secimler.ilgi == "İlgi isteyen") {
+        kartlar += `
+            <article class="kedi-kart">
+                <img src="../Görseller/Scottish%20FOld.jpg" alt="Scottish Fold">
+                <div class="kedi-bilgileri">
+                    <h2>Scottish Fold</h2>
+                    <p>Tüy: Kısa</p>
+                    <p>Enerji: Uysal</p>
+                    <p>İlgi: İlgi isteyen</p>
+                </div>
+            </article>
+        `;
+    }
+
+    if (secimler.tuy == "Kısa" && secimler.enerji == "Enerjik" && secimler.ilgi == "Bağımsız") {
+        kartlar += `
+            <article class="kedi-kart">
+                <img src="../Görseller/Bengal.jpg" alt="Bengal">
+                <div class="kedi-bilgileri">
+                    <h2>Bengal</h2>
+                    <p>Tüy: Kısa</p>
+                    <p>Enerji: Enerjik</p>
+                    <p>İlgi: Bağımsız</p>
+                </div>
+            </article>
+        `;
+    }
+
+    if (secimler.tuy == "Uzun" && secimler.enerji == "Uysal" && secimler.ilgi == "İlgi isteyen") {
+        kartlar += `
+            <article class="kedi-kart">
+                <img src="../Görseller/Ragdoll.jpeg" alt="Ragdoll">
+                <div class="kedi-bilgileri">
+                    <h2>Ragdoll</h2>
+                    <p>Tüy: Uzun</p>
+                    <p>Enerji: Uysal</p>
+                    <p>İlgi: İlgi isteyen</p>
+                </div>
+            </article>
+        `;
+    }
+
+    if (secimler.tuy == "Kısa" && secimler.enerji === "Enerjik" && secimler.ilgi === "İlgi isteyen") {
+        kartlar += `
+            <article class="kedi-kart">
+                <img src="../Görseller/DevonRex.jpg" alt="Devon Rex">
+                <div class="kedi-bilgileri">
+                    <h2>Devon Rex</h2>
+                    <p>Tüy: Kısa</p>
+                    <p>Enerji: Enerjik</p>
+                    <p>İlgi: İlgi isteyen</p>
+                </div>
+            </article>
+        `;
+    }
+
+    if (kartlar == "") {
         sonucMesaji.textContent = "Seçimlerinizle eşleşen bir kedi bulunamadı.";
         kediSonuclari.innerHTML = "";
     } else {
-        sonucMesaji.textContent = bulunanKediSayisi + " kedi bulundu.";
+        sonucMesaji.textContent = "";
         kediSonuclari.innerHTML = kartlar;
     }
 }

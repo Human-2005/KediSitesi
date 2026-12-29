@@ -14,7 +14,11 @@ KediSitesi/
 |   |   |-- KediÖner.html
 |   |   `-- KediÖner.js
 |   |-- KediBakımı/
+|   |   |-- KediBakımı.css
+|   |   `-- KediBakımı.html
 |   |-- Kediklopedi/
+|   |   |-- Kediklopedi.css
+|   |   `-- Kediklopedi.html
 |   `-- SahiplenmeTesti/
 |       |-- SahiplenmeTesti.css
 |       |-- SahiplenmeTesti.html
